@@ -63,14 +63,14 @@ function request(route, method = 'GET', value, cookie = '') {
 
 test('wrong password returns 401 and does not issue a session cookie', async () => {
   allowRateLimitedRequest = true;
-  const response = await handler(request('admin-login', 'POST', { password: 'wrong-password' }));
+  const response = await handler.fetch(request('admin-login', 'POST', { password: 'wrong-password' }));
   assert.equal(response.status, 401);
   assert.equal(response.headers.get('set-cookie'), null);
 });
 
 test('password login issues a secure HttpOnly session that authorizes roadmap updates', async () => {
   allowRateLimitedRequest = true;
-  const login = await handler(request('admin-login', 'POST', { password: testPassword }));
+  const login = await handler.fetch(request('admin-login', 'POST', { password: testPassword }));
   assert.equal(login.status, 200);
   const setCookie = login.headers.get('set-cookie');
   assert.match(setCookie, /HttpOnly/);
@@ -78,9 +78,9 @@ test('password login issues a secure HttpOnly session that authorizes roadmap up
   assert.match(setCookie, /SameSite=None/);
   const cookie = setCookie.split(';', 1)[0];
 
-  const session = await handler(request('admin-session'));
+  const session = await handler.fetch(request('admin-session'));
   assert.equal(session.status, 401);
-  const authenticatedSession = await handler(new Request('https://modai.test/api/handler?route=admin-session', {
+  const authenticatedSession = await handler.fetch(new Request('https://modai.test/api/handler?route=admin-session', {
     headers: { cookie }
   }));
   assert.equal(authenticatedSession.status, 200);
@@ -89,14 +89,14 @@ test('password login issues a secure HttpOnly session that authorizes roadmap up
     launchDate: 'Şubat 2027',
     categories: [{ id: 'windows', title: 'Windows desteği', progress: 87, current: 'Testte.', next: 'Kurulumu doğrula.' }]
   };
-  const save = await handler(request('roadmap', 'PUT', updated, cookie));
+  const save = await handler.fetch(request('roadmap', 'PUT', updated, cookie));
   assert.equal(save.status, 200);
   assert.equal(storedRow.categories[0].progress, 87);
 });
 
 test('login lockout returns 429, and cross-origin login is rejected', async () => {
   allowRateLimitedRequest = false;
-  const locked = await handler(request('admin-login', 'POST', { password: testPassword }));
+  const locked = await handler.fetch(request('admin-login', 'POST', { password: testPassword }));
   assert.equal(locked.status, 429);
 
   const crossOrigin = new Request('https://modai.test/api/handler?route=admin-login', {
@@ -108,6 +108,6 @@ test('login lockout returns 429, and cross-origin login is rejected', async () =
     },
     body: JSON.stringify({ password: testPassword })
   });
-  const rejected = await handler(crossOrigin);
+  const rejected = await handler.fetch(crossOrigin);
   assert.equal(rejected.status, 403);
 });

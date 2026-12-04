@@ -258,11 +258,13 @@ function handleLogout(request) {
   return response({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
 }
 
-export default async function handler(request) {
-  const route = new URL(request.url).searchParams.get('route');
-  if (route === 'roadmap') return handleRoadmap(request);
-  if (route === 'admin-login') return handleLogin(request);
-  if (route === 'admin-session') return handleSession(request);
-  if (route === 'admin-logout') return handleLogout(request);
-  return response({ ok: false }, 404);
-}
+export default {
+  async fetch(request) {
+    const route = new URL(request.url).searchParams.get('route');
+    if (route === 'roadmap') return handleRoadmap(request);
+    if (route === 'admin-login') return handleLogin(request);
+    if (route === 'admin-session') return handleSession(request);
+    if (route === 'admin-logout') return handleLogout(request);
+    return response({ ok: false }, 404);
+  }
+};
