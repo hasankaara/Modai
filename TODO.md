@@ -5,5 +5,5 @@
 - [x] **Uygulama durumu:** Erken geliştirme/planlama aşaması, yol haritasının ilk maddesi olarak gösteriliyor; indirilebilir uygulama olmadığı açıkça yazıyor.
 - [x] **Yayın tarihi ve ürün teklifi:** Ücretsiz alternatif oluşu ve Şubat 2027 hedefi görünür biçimde yer alıyor.
 - [x] **Vercel hazırlığı:** Vite statik derleme ve `vercel.json` ile Vercel’e hazır; build ve HTTP kontrolleri başarılı.
-- [ ] **GitHub özel depo aktarımı:** GitHub bağlantısını platformun onay adımıyla yap ve tüm proje kaynaklarını yeni özel depoya push et.
+- [x] **GitHub özel depo aktarımı:** Tüm proje kaynakları yeni özel `main` dalına aktarıldı ve platform tarafından doğrulandı.
 - [x] **Yanıt dili ve uyumluluk:** Türkçe içerik, duyarlı masaüstü/mobil düzeni, tema seçici ve mobil gezinme hazır.
