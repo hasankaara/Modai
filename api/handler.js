@@ -22,7 +22,7 @@ function isConfigured() {
     process.env.SUPABASE_URL &&
     process.env.SUPABASE_SECRET_KEY &&
     typeof process.env.ADMIN_PASSWORD === 'string' &&
-    process.env.ADMIN_PASSWORD.length >= 24
+    process.env.ADMIN_PASSWORD.length >= 2
   );
 }
 
